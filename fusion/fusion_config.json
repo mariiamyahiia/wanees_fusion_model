@@ -1,0 +1,86 @@
+{
+  "_readme": "Every number here is a STARTING VALUE. Re-fit weights/gates in Step 7 with tools/evaluate_fusion.py on your own recorded sessions.",
+  "rule": "linear",
+  "modalities": {
+    "face": {
+      "enabled": true,
+      "weight": 0.65,
+      "half_life_s": 3.0,
+      "gate": 0.55,
+      "temperature": 0.95,
+      "smoothing": 0.02
+    },
+    "voice": {
+      "enabled": true,
+      "weight": 0.85,
+      "half_life_s": 10.0,
+      "gate": 0.55,
+      "temperature": 1.0,
+      "smoothing": 0.1
+    },
+    "behavior": {
+      "enabled": true,
+      "weight": 0.6,
+      "half_life_s": 8.0,
+      "gate": 0.55,
+      "temperature": 1.0,
+      "smoothing": 0.0
+    }
+  },
+  "min_effective_weight": 0.15,
+  "min_fused_confidence": 0.55,
+  "disagreement_margin": 0.1,
+  "stable_s": 2.0,
+  "distress": {
+    "threshold": 0.55,
+    "sustain_s": 4.0,
+    "cooldown_s": 60.0,
+    "behavior_boost_cap": 0.25,
+    "behavior_boost_if_happy": 0.0,
+    "alert_threshold": 0.6,
+    "alert_sustain_s": 6.0,
+    "alert_alone_fires": true,
+    "_alert_note": "Head-banging precision on unseen children is ~65% (about 1 in 3 alerts wrong, 27% missed). alert_alone_fires=false makes behaviour-only alerts log-only (no child-facing action) - a CLINICAL decision for your therapists.",
+    "min_readings": 2,
+    "reading_window_s": 12.0
+  },
+  "face": {
+    "min_face_px": 64,
+    "infer_every_s": 0.5,
+    "blur_var_min": 40.0,
+    "backend": "onnx",
+    "_blur_note": "Laplacian variance of the face crop resized to 64x64. FER-style 48px faces score 140-700 (5th percentile 140); only truly blurred/flat crops fall below 40. Check hub.stats if the face channel stays silent."
+  },
+  "voice": {
+    "min_s": 0.6,
+    "max_s": 8.0,
+    "trim_silence": true,
+    "trim_pad_s": 0.25,
+    "languages": [
+      "en"
+    ],
+    "_languages_note": "SER was trained on English child speech (C-BESD English). Add 'ar' ONLY after you have tested Arabic clips (Step 7).",
+    "torch_threads": 2,
+    "min_dynamic_ratio": 2.5,
+    "min_voiced_s": 0.5,
+    "min_peak_rms": 0.0,
+    "_speech_gate_note": "The app normalises clip gain, so loudness is not usable; a clip must have speech-like dynamics (p95/p20 frame RMS >= 2.5) and >= 0.5 s voiced frames, or it is ignored."
+  },
+  "behavior": {
+    "clip_s": 2.4,
+    "stride_s": 2.0,
+    "min_span_s": 2.0,
+    "body_scale": 5.5,
+    "min_frame_gap_s": 0.066,
+    "torch_threads": 2,
+    "top_margin": 0.8,
+    "box_hold_s": 10.0,
+    "use_person_detector": true,
+    "person_margin": 1.1
+  },
+  "log_jsonl": "logs/fusion_log.jsonl",
+  "strong_conf": 0.75,
+  "single_channel_moderate_conf": 0.7,
+  "calibration_file": "fusion_calibration.json",
+  "_evidence_note": "evidence = strong (>=2 channels agree and certainty >= 0.75) | moderate | weak | none (uncertain). It describes how well supported an answer is, NOT its accuracy. Measured accuracy comes only from fusion_calibration.json (tools/evaluate_fusion.py --write-calibration)."
+}

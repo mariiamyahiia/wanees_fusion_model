@@ -1,0 +1,29 @@
+{
+  "labels": [
+    "angry",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "img_size": 160,
+  "backbone": "efficientnet_b0.ra_in1k",
+  "onnx_opset": 13,
+  "input": "1x3xSxS float32 (NCHW) in the ONNX file; Hailo uses NHWC uint8 0..255",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "grayscale_to_3ch": true,
+  "hailo_model_script_normalization": "normalization1 = normalization([123.675, 116.28, 103.53], [58.395, 57.12, 57.375])",
+  "confidence_gate": 0.55,
+  "calibration_folded_into_classifier": null,
+  "deployment_note": "Training images are 48x48 FER2013 faces upscaled to the model size. For camera crops, convert to grayscale and try downscaling to 48x48 then back up to img_size to match the training look."
+}

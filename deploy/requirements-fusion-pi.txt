@@ -1,0 +1,8 @@
+# Wanees fusion add-on for Raspberry Pi 5 (64-bit Bookworm). Installed AFTER deploy/requirements-pi.txt.
+onnxruntime>=1.17      # face model (CPU); aarch64 wheels exist
+torch                  # SER + MoViNet behaviour model (CPU)  - large download, see README
+transformers           # SER backbone (mHuBERT-147)
+einops                 # MoViNet
+soundfile              # SER audio helper (needs apt libsndfile1)
+soxr
+pyyaml

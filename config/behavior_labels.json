@@ -1,0 +1,22 @@
+{
+  "_readme": "Copy to <app>/config/behavior_labels.json. Class order MUST equal CLASSES in stimming_model.py. Weights are STARTING VALUES - final weights/alert rules must be confirmed by your doctors/therapists. Unseen-children precision of the model: arm_flapping 86%, spinning 87%, hand_action 67% (weakest class: 8 ESBD videos, one video ~half of it), head_banging 65% (27% of real head banging missed; often confused with spinning and calm). Hence: only head_banging is an alert (slow, 6 s), the others a small capped boost that is ignored when the face is clearly happy.",
+  "labels": [
+    "arm_flapping",
+    "hand_action",
+    "head_banging",
+    "spinning",
+    "no_behavior"
+  ],
+  "calm_label": "no_behavior",
+  "distress_weight": {
+    "arm_flapping": 0.3,
+    "hand_action": 0.15,
+    "head_banging": 1.0,
+    "spinning": 0.3,
+    "no_behavior": 0.0
+  },
+  "always_alert": [
+    "head_banging"
+  ],
+  "min_prob_to_report": 0.5
+}

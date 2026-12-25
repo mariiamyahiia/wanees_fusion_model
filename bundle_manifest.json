@@ -1,0 +1,271 @@
+{
+ "bundle": "wanees_fusion_model",
+ "version": "1.0.0",
+ "created": "2026-12-25 21:13",
+ "files": {
+  "MODEL_CARD.md": {
+   "sha256": "77ec3eb3b75adf3a0d06786e7fafbd7845bb7671a3418c90b8a419731b5d2808",
+   "bytes": 4445
+  },
+  "README.md": {
+   "sha256": "fa08d41ac929f853ee3e1013972a28d18c306f90632fb9f9d8897163cefba884",
+   "bytes": 3780
+  },
+  "VERSION": {
+   "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+   "bytes": 6
+  },
+  "bundle_manifest.before_update.json": {
+   "sha256": "faca28f3069b0cf230681bccf85accc988f5901982237b6af7495f39fc451111",
+   "bytes": 7671
+  },
+  "cbesd_english_fold_assignments.csv": {
+   "sha256": "bfa40d33c26903a083bd1ed714ed2a976c4159b58bfc8f170a8a2d3ec4a96522",
+   "bytes": 294285
+  },
+  "config/behavior_labels.json": {
+   "sha256": "8fae24f074a838a52674a7a91eed451305c70205eb44a93449e188c775ebf9e9",
+   "bytes": 943
+  },
+  "deploy/requirements-fusion-pi.txt": {
+   "sha256": "19673e3b481b2a3cba4968db28ddea0ea78bea08e250c2d4c436b218c7d2c6c4",
+   "bytes": 423
+  },
+  "deploy/setup_fusion_pi.sh": {
+   "sha256": "0134466e59f4407bfd2bd57338ccfe93650236ec70b2f88b6d294d45fda7081a",
+   "bytes": 1223
+  },
+  "docs/KIT_NOTES.md": {
+   "sha256": "34ac51116dd16b72653e68223e36c235b827ad8a675b2e11000590ba0c2b77a8",
+   "bytes": 15773
+  },
+  "face_test.csv": {
+   "sha256": "c2c1bd0f16d68110193f171b3eeaaa66dcb06f83ea6675ad1a9295de763d86c0",
+   "bytes": 696135
+  },
+  "face_test.npz": {
+   "sha256": "3caa298d8d26ad20a5367a077b656bbd8df0d3143156a454e257bfc45fc32dbd",
+   "bytes": 3025940
+  },
+  "face_val.csv": {
+   "sha256": "12122d791542f160c000af1f446f12be60cef4f7574d13af29c4f23420547a41",
+   "bytes": 411003
+  },
+  "face_val.npz": {
+   "sha256": "2489305b8051927253ef1cf2f531923f9cb9ccee9e85ca99e83eadd9063f7e82",
+   "bytes": 1781224
+  },
+  "fusion/__init__.py": {
+   "sha256": "6e59512b0d92f03684416d5ccb99e527a04d83c23b704c07ef0e2d5fae055d5b",
+   "bytes": 95
+  },
+  "fusion/behavior_adapter.py": {
+   "sha256": "1e5eabe53764cc52c78a23104fea9b17a839cf66803acb1c0241e5fcc09eb061",
+   "bytes": 8218
+  },
+  "fusion/calibration.py": {
+   "sha256": "382128067e5884d35ca5c6f935b822e0f531d7e4d10292a7f5b31947f3054135",
+   "bytes": 1312
+  },
+  "fusion/engine.py": {
+   "sha256": "168f13513f36ee2bac273d640306b17d4abbb1cdc4b8b74fcaa51186905c02c0",
+   "bytes": 15605
+  },
+  "fusion/face_hailo.py": {
+   "sha256": "e3a6c9e0dec1b815921aae9cbde57d651c32cae10b259da0b7010f81e89f8437",
+   "bytes": 3148
+  },
+  "fusion/face_onnx.py": {
+   "sha256": "fbf34580436246899667252a11f73eec563d3f391df597f29a0d72233e000bfc",
+   "bytes": 2848
+  },
+  "fusion/fusion_config.json": {
+   "sha256": "0844ce4498aebfc4cc09a69f44567d837563fc9afb34691c57b7a1267697f94c",
+   "bytes": 2966
+  },
+  "fusion/hub.py": {
+   "sha256": "c0caf4e94d6f851ad4283e982bbea96fb4b16debc422f34918fa625013e82dc6",
+   "bytes": 12712
+  },
+  "fusion/labels.py": {
+   "sha256": "a7c493d7a41e15a5a4ce8194034fb1a0327f222dec54c22b6c494e8566d2e6b9",
+   "bytes": 2008
+  },
+  "fusion/model.py": {
+   "sha256": "b41279db3009eba36373f2819c72068a92b4a35ff7aa25eb524d5efb82977100",
+   "bytes": 8450
+  },
+  "fusion/person_yolo.py": {
+   "sha256": "21e23a917e239cba569d7524321b3e04faa9c182bf96b03334b04a60e8fbc980",
+   "bytes": 3398
+  },
+  "fusion/ser_adapter.py": {
+   "sha256": "6dc5837157d948da054f036b78ba4c6aa781447d181a0cc066083a47811359d8",
+   "bytes": 5623
+  },
+  "fusion/stimming_model.py": {
+   "sha256": "b6e5b2838b32b84232cce49a7fd86ddfd23a4b2f73811e58b021767cbe932a56",
+   "bytes": 2838
+  },
+  "install_into_app.py": {
+   "sha256": "f3e192edfe71a83f4663a07df23e4fb73232840cb88d4dbe2ec49b26b8cf5c6f",
+   "bytes": 3254
+  },
+  "models/behavior/best.pt": {
+   "sha256": "49e291e92aa26f7187dfcc3aeb52876a47a3b025849ba8a9d2eef7488a21afc8",
+   "bytes": 16467063
+  },
+  "models/behavior/yolo11n.onnx": {
+   "sha256": "f068c649ea708c63dbd28ac1c8508a8d249d4ee96458f902a62a3af9e9f25d16",
+   "bytes": 10615074
+  },
+  "models/face/child_fer_model.onnx": {
+   "sha256": "fb7d90363f8b148a3c3c83cf091609f2165fbc210c8aea5362615e7898ef3858",
+   "bytes": 16035603
+  },
+  "models/face/child_fer_model_info.json": {
+   "sha256": "aa49434207180fc0e05329f922aa2eb151cbb0628d44134c9c03931091b26e23",
+   "bytes": 799
+  },
+  "requirements_fusion.txt": {
+   "sha256": "4c12483831dae2a11f58d7293fb6dc64158785ad4a73bf33594ca87bc9874239",
+   "bytes": 559
+  },
+  "ser_model/code/configs/model_config.yaml": {
+   "sha256": "25c838beed0144535df434d1e8c2fad8a136255faa3900f8d49d08827e5be1bc",
+   "bytes": 2615
+  },
+  "ser_model/code/src/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "ser_model/code/src/models/__init__.py": {
+   "sha256": "74ee4639855e11fc3ffbbd1865350987653f9f5ef19b8c47e7e1028e7c595a87",
+   "bytes": 65
+  },
+  "ser_model/code/src/models/backbone.py": {
+   "sha256": "12bb56b1317ad47625ea62ccfd73ad69121d29a023148ca2b7831b3cb5de665d",
+   "bytes": 1284
+  },
+  "ser_model/code/src/models/heads.py": {
+   "sha256": "46a78e45b17d7a54f5fa27aef0ef2bc557fa230df1a783f44b6d63989d1a0cae",
+   "bytes": 6862
+  },
+  "ser_model/demo_inference/checkpoint/best_head.pt": {
+   "sha256": "861f24c6f984e29c51da9aeba6c7e1d094021df4ca3a010de4750a82cc5ed675",
+   "bytes": 10132211
+  },
+  "ser_model/demo_inference/ser_infer.py": {
+   "sha256": "9f35aceb37c61a23800e4a67910c3504eb506ab2fd208913862a0bd429caa116",
+   "bytes": 3979
+  },
+  "test_behavior_webcam.py": {
+   "sha256": "f43d2f7bb1ae098daa1f6e93440a9d9d8ada93d80637511785bf01f90d34df24",
+   "bytes": 3625
+  },
+  "third_party/movinets/LICENSE": {
+   "sha256": "862c9a22cac4c9dc606f218c4c4b6e19cd57b00a64e90c5eebc7832bcc37066b",
+   "bytes": 1063
+  },
+  "third_party/movinets/__init__.py": {
+   "sha256": "57179dda2acc269613b186732acab743162c7799e4b4ac1a7792178e02e11dfb",
+   "bytes": 36
+  },
+  "third_party/movinets/config.py": {
+   "sha256": "c36f73170ce2810a16aff25b9e9039830031a5808219851ce26c6ab16ec48c3d",
+   "bytes": 26416
+  },
+  "third_party/movinets/models.py": {
+   "sha256": "62d7d919795b9a21e33e5140a0b94ef771c89d3ef5ce569e05c8d794285a0807",
+   "bytes": 25735
+  },
+  "tools/apply_patches.py": {
+   "sha256": "9895fed0c02f65f25b519fc97f35dcafd314596c8d7cb49d9306efc16894d652",
+   "bytes": 12680
+  },
+  "tools/benchmark_pi.py": {
+   "sha256": "c5c5941f371046d3080145e446f522eadc9422e105a775e17e211ac950e5b681",
+   "bytes": 1976
+  },
+  "tools/check_switches.py": {
+   "sha256": "527231a14e7ee523549609d242fdf197759c9a653f9d2d95319910a76fd9aed4",
+   "bytes": 2650
+  },
+  "tools/evaluate_bundle.py": {
+   "sha256": "d3405a3c0baee45570ab2c461e3bfdce6e20f6faae65399833a6eff986e31c09",
+   "bytes": 13577
+  },
+  "tools/evaluate_fusion.py": {
+   "sha256": "a6688ccd3425a626bb7c7321178964ab29d9cf08911e4c1e55dc6e53587ab222",
+   "bytes": 12855
+  },
+  "tools/extract_paired.py": {
+   "sha256": "298c75b5d5f93575ad7fef621126093dcc7d08c095ee6de3a0365342d7ada399",
+   "bytes": 1607
+  },
+  "tools/extract_probs.py": {
+   "sha256": "312cda5af02f5420d5ee9130d2e0bd28e3ab49e244e09ddcdc9f88d37d7db396",
+   "bytes": 3535
+  },
+  "tools/fit_temperature.py": {
+   "sha256": "d2ac16a6d1464132e5eec298848bc80fd9bdb1e1da6ec59722b370bb3902c3ff",
+   "bytes": 2422
+  },
+  "tools/live_demo.py": {
+   "sha256": "b41298ad635b97ae7d593410c9cc66e8832631ede456b78bbfae9658a3cd46a4",
+   "bytes": 2487
+  },
+  "tools/record_session.py": {
+   "sha256": "e80db34fb27a98023d83f99b97e14975a9a22b2ca1dcfcd3f98d54a7e0387bc6",
+   "bytes": 7808
+  },
+  "tools/summarize_log.py": {
+   "sha256": "14032514e52f9582512536911a3d2e7561adf0ba2a1feee05b1316bbe3d00939",
+   "bytes": 3008
+  },
+  "tools/test_behavior.py": {
+   "sha256": "56e8b7dc19ef47f30caf0e08c4b25448c17a02b3c7ceb0b85540ee09ee9bd862",
+   "bytes": 8427
+  },
+  "tools/test_behavior_adapter.py": {
+   "sha256": "65797d129ed366bc50b473d5381179d118b18c128a96d1036779c0cfce2a4bd6",
+   "bytes": 5968
+  },
+  "tools/test_bundle.py": {
+   "sha256": "f66b611b23bee3d3b52cfa422f3882847afef59c88ed8f4105c8a4311c37bd7b",
+   "bytes": 6984
+  },
+  "tools/test_face.py": {
+   "sha256": "ec34189e5854c0c6d7267d3d766925c75edf5b255bc239e3e27e6bee6bf743e2",
+   "bytes": 1068
+  },
+  "tools/test_face_backends.py": {
+   "sha256": "a139454b55e9a157104c4aa6da36f4fa381013f73d54317880e5ae95dd6de6e6",
+   "bytes": 1508
+  },
+  "tools/test_fusion_synthetic.py": {
+   "sha256": "8c5d9e1a987923c701820029b70517de6f9bd1326b22e5f9650ccb30dd83979f",
+   "bytes": 10822
+  },
+  "tools/test_ser.py": {
+   "sha256": "0fcbdb2eb0b37604e10229dca9c0315833e102b8a8c6a476da728404c02bd4e2",
+   "bytes": 1019
+  },
+  "update_weights.py": {
+   "sha256": "c0b9a92b2f8dfe7bc5a21aeef04cbb52804329e1dbc2de35e9f3affae8f1ed34",
+   "bytes": 1773
+  },
+  "verify_bundle.py": {
+   "sha256": "d2dfb63a4a11fefb42d49189143a65c2dda21f935c5281d859f9aaf35daf9f1c",
+   "bytes": 1856
+  },
+  "yolo11n.onnx": {
+   "sha256": "f068c649ea708c63dbd28ac1c8508a8d249d4ee96458f902a62a3af9e9f25d16",
+   "bytes": 10615074
+  },
+  "yolo11n.pt": {
+   "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+   "bytes": 5613764
+  }
+ }
+}

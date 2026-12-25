@@ -1,0 +1,15 @@
+{
+  "session_started_epoch": 1798230012.6592631,
+  "session_ended_epoch": 1798230084.0508173,
+  "log_file": "/home/mariam/Desktop/grad project/wanees_fusion_model/logs/fusion_log.jsonl",
+  "accuracy_percent": null,
+  "correct": 0,
+  "evaluated_predictions": 0,
+  "abstentions": 0,
+  "labelled_prediction_ticks": 0,
+  "coverage_percent": null,
+  "average_fusion_confidence": null,
+  "segments": [],
+  "per_ground_truth_emotion": {},
+  "note": "Accuracy is correct answered fused predictions divided by all answered fused predictions inside labelled intervals. Confidence is not accuracy. Only fused records appended after this evaluator started are considered."
+}

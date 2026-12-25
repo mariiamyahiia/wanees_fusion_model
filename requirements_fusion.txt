@@ -1,0 +1,11 @@
+# add to the app's environment (laptop and Pi 5, 64-bit Raspberry Pi OS Bookworm, Python 3.11)
+onnxruntime>=1.17          # face model (CPU)            - aarch64 wheels exist
+numpy
+opencv-python              # already used by the app
+torch                      # SER + behaviour (CPU wheel on the Pi)   ~ 200-700 MB
+transformers               # SER backbone (mHuBERT-147)
+einops                     # MoViNet
+soundfile                  # SER audio helper (Pi: sudo apt install libsndfile1)
+soxr
+pyyaml
+sounddevice                # only for tools/live_demo.py

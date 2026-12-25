@@ -1,0 +1,50 @@
+# WANEES English SER — frozen mHuBERT-147 backbone + utterance heads.
+labels: [Neutral, Happy, Sad, Angry, Fear]     # canonical index order 0..4
+
+backbone:
+  name: utter-project/mHuBERT-147
+  revision: 7ad3fc0bc5106c58c9c13526abccad527150d135   # cached snapshot, pinned
+  frozen: true                 # unfreezing is a separate later experiment
+  # Use the checkpoint's own preprocessor_config.json (do_normalize: true ->
+  # per-utterance zero-mean / unit-variance waveform before the CNN encoder).
+  use_checkpoint_feature_extractor: true
+  # hidden_states indexing (verified in reports/backbone_verification.json):
+  #   hidden_states[0]  = CNN features -> projection -> +conv pos-emb -> LayerNorm (pre-Transformer)
+  #   hidden_states[i]  = output of Transformer layer i (1-based), i = 1..12
+  #   hidden_states[12] == last_hidden_state
+  num_hidden_states: 13
+  frame_rate_hz: 50            # 320-sample hop at 16 kHz
+  # Features are extracted one utterance at a time (no padding) so frozen features
+  # are exactly those of the unpadded clip; see verification report for why.
+  feature_cache:
+    dir: "C:/Users/celin/SER_data/cache_wanees/mhubert147_hs"   # outside OneDrive (~19 GB)
+    layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    dtype: float16
+
+models:
+  anchor:                      # baseline A0: run first
+    type: pooled_linear
+    layer: 12                  # last Transformer layer
+    pooling: mean_max          # concat(masked mean, masked max) -> 1536-d
+    head_hidden: null          # null = single linear layer (LayerNorm -> Dropout -> Linear)
+
+  proposed:                    # P1: run next on identical folds
+    type: wlp_cnn_bilstm_mha
+    layers: [2, 3, 4, 5, 6, 7, 8, 9, 10]   # Transformer layers 2..10 == hidden_states[2..10]
+    layer_weighting: softmax   # learnable logits, softmax-normalized (sum to 1)
+    per_layer_norm: true       # LayerNorm each layer (no affine) before weighting
+    cnn:
+      channels: 256
+      kernel_sizes: [3, 5]     # two parallel 1D convs, outputs concatenated
+      activation: gelu
+    bilstm:
+      hidden_size: 128         # per direction -> 256-d output
+      num_layers: 1
+      # Exact length-aware BiLSTM (src/models/heads.py::ExactBiLSTM): backward direction
+      # runs on each sequence reversed within its valid length. Identical outputs to
+      # pack_padded_sequence on valid frames (max diff 1.3e-6), ~6x faster on CPU.
+      implementation: exact_split
+    attention_pooling:
+      num_heads: 4             # multi-head additive attention, masked softmax over valid frames
+      attn_hidden: 128
+    head_hidden: 256
