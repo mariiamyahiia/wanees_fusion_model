@@ -12,7 +12,7 @@ r = m.predict(face_bgr=img, wav16k=audio)     # any subset of: face_bgr, wav16k,
 print(r.emotion, r.certainty, r.evidence, r.expected_accuracy, r.distress, r.alert); print(r.explanation)
 ```
 
-## 2. Measure it on its own (no app, no camera)
+## 2. Measure it on its own (no app)
 ```bash
 pip install -r requirements_fusion.txt
 # a) run each model once over its labelled TEST split and keep the probabilities
@@ -30,17 +30,3 @@ manifest CSVs: `path,label` (labels: anger fear happy neutral sadness surprise; 
 is an **upper estimate**. For a number you can quote, record real paired moments (`tools/record_session.py`, or `tools/extract_paired.py`) and run
 `python tools/evaluate_bundle.py --paired paired.npz --write-calibration fusion/fusion_calibration.json` - after that every decision carries "measured accuracy at this certainty".
 
-## 3. Hand it to the app teammate (one command)
-```bash
-python verify_bundle.py                                   # after copying: all files must match
-python install_into_app.py --app "/path/to/Autistic-Kid-Companion-App-wanees-os" --dry-run     # shows the plan
-python install_into_app.py --app "/path/to/Autistic-Kid-Companion-App-wanees-os" --download-backbone
-```
-**Switches (nothing is analysed until all are on):** config `ambient_emotion_enabled: true`; per child: consent screen done, Camera on, Emotion observation on. `python tools/check_switches.py` tells you what blocks.
-Live evidence: `[WANEES-OS] fusion:` lines in the terminal, `logs/fusion_log.jsonl`, `python tools/summarize_log.py`.
-
-## 4. Before you trust any number
-- The installed SER head is the **demo** model (sha256 `861f24c6f984...`, verified). If `ser_model/CHECKPOINT_NOT_DEMO.txt` ever exists, a test head has been swapped in.
-- Real behaviour inference (MoViNet) has been exercised only through its adapter logic with a stand-in model; run `python tools/test_behavior.py --folder clips/` on your own clips first.
-- Windows/Linux/Pi: Python 3.11 is what the app uses; the code avoids 3.12-only syntax.
-See `docs/KIT_NOTES.md` for the app-side details (Pi setup, benchmark, recording sessions, privacy gates).
